@@ -35,7 +35,6 @@ h1{margin:0 0 6px; font-size:1.6rem; font-style:italic}
 @keyframes pulse{50%{transform:scale(1.08)}}
 .hint{min-height:1.5em; margin:18px 0 0; font-style:italic; opacity:.85}
 .env-btn{background:none; border:0; padding:0; cursor:pointer; line-height:0; margin-top:8px; animation:pulse 1.6s ease-in-out infinite; filter:drop-shadow(0 8px 14px rgba(232,62,140,.35))}
-.mailbox{font-size:130px; line-height:1; background:none; border:0; cursor:pointer; margin-top:10px; animation:pulse 1.6s ease-in-out infinite; filter:drop-shadow(0 8px 12px rgba(232,62,140,.35))}
 .card{
   display:none; background:var(--card); border:3px solid var(--accent); border-radius:22px;
   padding:26px 22px; box-shadow:0 12px 30px rgba(232,62,140,.3); text-align:left;
@@ -54,6 +53,7 @@ button.again{margin-top:16px; background:var(--accent); color:#fff; border:0; bo
 <div class="corner c3">🌹</div><div class="corner c4">🌺</div>
 
 <main class="wrap">
+  <!-- Halaman 1 -->
   <div id="intro">
     <h1>Ada pesan untukmu 💕</h1>
     <p class="sub">Silakan pilih ya…</p>
@@ -64,6 +64,7 @@ button.again{margin-top:16px; background:var(--accent); color:#fff; border:0; bo
     <p class="hint" id="hint"></p>
   </div>
 
+  <!-- Halaman 2 -->
   <div id="intro2" style="display:none">
     <h1>Ada surat untukmu 💌</h1>
     <p class="sub">Ketuk suratnya ya…</p>
@@ -77,6 +78,7 @@ button.again{margin-top:16px; background:var(--accent); color:#fff; border:0; bo
     </button>
   </div>
 
+  <!-- Halaman 3 -->
   <section class="card" id="card">
     <p class="to" id="to"></p>
     <p class="msg" id="msg"></p>
@@ -115,10 +117,14 @@ function typeText(el,text){
     if(i>=text.length) clearInterval(timer);
   },28);
 }
+
+// Halaman 1 -> Halaman 2
 document.getElementById("env").onclick=function(){
   document.getElementById("intro").style.display="none";
   document.getElementById("intro2").style.display="block";
 };
+
+// Halaman 2 -> Halaman 3
 document.getElementById("env2").onclick=function(){
   document.getElementById("intro2").style.display="none";
   var c=document.getElementById("card"); c.classList.add("show");
@@ -126,6 +132,8 @@ document.getElementById("env2").onclick=function(){
   document.getElementById("from").textContent="— "+NAMA_PENGIRIM;
   typeText(document.getElementById("msg"),PESAN);
 };
+
+// Tombol "Kembali" yang kabur
 var back=document.getElementById("back"), hint=document.getElementById("hint"), n=0;
 var hints=["Eits, tombolnya kabur 🙈","Hehe, coba lagi 😝","Nggak bisa dipencet loh 💕","Pencet Masuk aja ya 🌸"];
 function dodge(e){
@@ -137,6 +145,8 @@ function dodge(e){
   hint.textContent=hints[n++%hints.length];
 }
 ["pointerenter","pointerdown","touchstart","click","focus"].forEach(function(t){back.addEventListener(t,dodge,{passive:false});});
+
+// Buka lagi
 document.getElementById("again").onclick=function(){
   clearInterval(timer);
   document.getElementById("card").classList.remove("show");
